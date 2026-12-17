@@ -10,5 +10,6 @@ services:
       - "DB_PASSWORD=${DB_PASSWORD}"
       - "JWT_SECRET_KEY=${JWT_SECRET_KEY}"
       - "CORS_ALLOWED_ORIGINS=${CORS_ALLOWED_ORIGINS}"
-    ports:
-      - 8090:8090
+    # Host networking (as in Fabriplay) so DB_URL can use localhost:5432 for the Postgres on the same server.
+    # The API is served on the server's port 8090.
+    network_mode: host
